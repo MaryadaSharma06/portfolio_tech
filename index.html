@@ -1,14 +1,204 @@
-=========== EDIT 1: HERO ===========
-Replace from <p class="role"> down to the end of <div class="chips">...</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Maryada Sharma — Developer Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#1b1e2b;--bg2:#222636;--line:rgba(236,232,223,.12);--text:#ece8df;--muted:#9097a8;--gold:#d2b277;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold);color:#1b1e2b}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+ul{list-style:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 1.5rem}
+section{padding:6rem 0}
+h2{font:600 clamp(2.4rem,5vw,3.6rem)/1.05 var(--serif);letter-spacing:-.01em;margin-bottom:.6rem}
+.sub{color:var(--muted);margin-bottom:3rem;max-width:46ch}
+.btn{display:inline-block;padding:.8rem 1.8rem;border:1px solid var(--line);border-radius:100px;font-size:.88rem;font-weight:500;transition:.25s}
+.btn:hover{border-color:var(--gold);color:var(--gold)}
+.btn.fill{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn.fill:hover{background:var(--gold);border-color:var(--gold);color:var(--bg)}
 
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(27,30,43,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{font:700 1.7rem var(--serif);letter-spacing:.02em}
+.logo i{color:var(--gold)}
+.links{display:flex;gap:1.9rem;font-size:.85rem;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.hire{border:1px solid var(--line);border-radius:100px;padding:.55rem 1.4rem;font-size:.85rem;transition:.25s}
+.hire:hover{border-color:var(--gold);color:var(--gold)}
+.burger{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer}
+#mobileMenu{display:none;position:fixed;inset:74px 0 auto;background:var(--bg2);padding:1rem 1.5rem 1.5rem;z-index:49;border-bottom:1px solid var(--line)}
+#mobileMenu.open{display:block}
+#mobileMenu a{display:block;padding:.7rem 0;border-bottom:1px solid var(--line)}
+
+/* hero */
+#hero{min-height:100vh;display:flex;align-items:center;padding:8rem 0 4rem;position:relative}
+#hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 45%,rgba(210,178,119,.09),transparent 55%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;position:relative}
+.hello{font:500 clamp(2rem,4vw,3rem)/1 var(--serif);color:var(--muted)}
+.name{font:600 clamp(3.4rem,8vw,6.6rem)/.95 var(--serif);letter-spacing:-.02em;margin:.4rem 0 .2rem}
+.wave{width:min(300px,60%);display:block;margin-bottom:1.6rem}
+.role{font-size:1.05rem;color:var(--muted);min-height:1.7em}
+.role b{color:var(--gold);font-weight:500}
+.role b::after{content:"";display:inline-block;width:2px;height:1em;background:var(--gold);margin-left:3px;vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.tag{margin:1.2rem 0 2rem;max-width:44ch;color:#c9c6bd}
+.cta{display:flex;gap:.9rem;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2.4rem}
+.chips span{font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:100px;padding:.25rem .8rem}
+.stage{position:relative;aspect-ratio:1;max-width:470px;margin-left:auto;width:100%}
+.orbit{position:absolute;inset:0;border:1px solid var(--line);border-radius:50%}
+.orbit.o2{inset:9%;border-style:dashed;opacity:.6}
+.photo{
+  position:absolute;
+  inset:14%;
+  border-radius:50%;
+  overflow:hidden;
+  background:var(--bg2);
+  border:1px solid var(--line);
+}
+
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center top;
+  display:block;
+}
+.dot{position:absolute;width:46px;height:46px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:600;transition:.25s}
+.dot:hover{border-color:var(--gold);color:var(--gold)}
+.dot svg{width:18px;height:18px;fill:currentColor}
+.d1{top:14%;right:6%}.d2{top:46%;right:-23px}.d3{bottom:12%;right:12%}
+.load>*{opacity:0;transform:translateY(24px);animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
+.load>*:nth-child(2){animation-delay:.12s}.load>*:nth-child(3){animation-delay:.24s}.load>*:nth-child(4){animation-delay:.36s}.load>*:nth-child(5){animation-delay:.48s}.load>*:nth-child(6){animation-delay:.6s}.load>*:nth-child(7){animation-delay:.72s}
+@keyframes up{to{opacity:1;transform:none}}
+.stage{animation:fade 1.2s .3s both}@keyframes fade{from{opacity:0}}
+
+/* about */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:4rem}
+.about p{color:#c9c6bd;margin-bottom:1.1rem;max-width:58ch}
+.stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-left:1px solid var(--line);align-self:start}
+.stats div{padding:1.6rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats b{display:block;font:600 3rem/1 var(--serif);color:var(--gold)}
+.stats span{font-size:.82rem;color:var(--muted)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.skills h3{font:600 1.5rem var(--serif);padding-bottom:.7rem;border-bottom:1px solid var(--gold);margin-bottom:1rem}
+.skills li{padding:.28rem 0;color:#c9c6bd;font-size:.92rem}
+
+/* projects */
+.feat{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem;align-items:center;padding-bottom:4rem;border-bottom:1px solid var(--line);margin-bottom:3rem}
+.pname{font:600 clamp(1.7rem,3vw,2.4rem)/1.1 var(--serif);margin-bottom:.4rem}
+.ptype{color:var(--gold);font-size:.85rem;margin-bottom:.9rem}
+.pdesc{color:#c9c6bd;font-size:.95rem;margin-bottom:1.1rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.3rem}
+.tags span{font-size:.74rem;color:var(--muted);border:1px solid var(--line);padding:.15rem .65rem;border-radius:4px}
+.tags.f span{color:var(--text);border-color:rgba(210,178,119,.4)}
+.plinks{display:flex;gap:1.4rem;font-size:.88rem;font-weight:500}
+.plinks a{border-bottom:1px solid var(--gold);padding-bottom:2px}
+.plinks a:hover{color:var(--gold)}
+.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg2);min-height:220px}
+.shot img{display:block;width:100%}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.pc{padding:2.2rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .3s}
+.pc:hover{background:var(--bg2)}
+
+/* experience / education */
+.job{border-left:1px solid var(--gold);padding-left:2rem;max-width:760px}
+.job h3{font:600 1.8rem var(--serif)}
+.job .co{color:var(--gold)}
+.job .per{color:var(--muted);font-size:.85rem;margin-bottom:1rem}
+.job li{padding:.3rem 0 .3rem 1.1rem;position:relative;color:#c9c6bd;font-size:.95rem}
+.job li::before{content:"–";position:absolute;left:0;color:var(--gold)}
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.edu div{border-top:1px solid var(--gold);padding-top:1.2rem}
+.edu h3{font:600 1.35rem/1.2 var(--serif)}
+.edu p{color:var(--muted);font-size:.88rem}
+.edu b{display:block;font:600 2.4rem/1.3 var(--serif);color:var(--gold)}
+
+/* certs / achievements */
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem}
+.cert{border:1px solid var(--line);border-radius:10px;padding:1.2rem;background:var(--bg2)}
+.cert h3{font:600 1.25rem/1.25 var(--serif)}
+.cert p{font-size:.8rem;color:var(--muted)}
+.cert p.o{color:var(--gold);margin-top:.3rem}
+.cert img{width:100%;margin-top:1rem;border-radius:6px;display:block}
+.ach li{display:grid;grid-template-columns:3rem 1fr;gap:1rem;padding:1.4rem 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:.92rem}
+.ach li:first-child{border-top:1px solid var(--line)}
+.ach strong{display:block;color:var(--text);font:600 1.3rem var(--serif)}
+.ach .ic{font-size:1.4rem}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.contact p{color:#c9c6bd;margin-bottom:1.8rem;max-width:44ch}
+.clinks a{display:flex;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line);color:var(--muted);transition:.25s}
+.clinks a:hover{color:var(--gold);padding-left:.5rem}
+.clinks i{width:1.5rem;font-style:normal;color:var(--gold)}
+form label{display:block;font-size:.82rem;color:var(--muted);margin-top:1.2rem}
+form input,form textarea{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--text);font:inherit;padding:.6rem 0;outline:0;transition:border-color .25s}
+form input:focus,form textarea:focus{border-color:var(--gold)}
+form textarea{min-height:110px;resize:vertical}
+form button{margin-top:1.8rem;cursor:pointer;font-family:inherit}
+footer{border-top:1px solid var(--line);padding:2rem 0;text-align:center;color:var(--muted);font-size:.82rem}
+#toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--bg2);border:1px solid var(--gold);padding:.9rem 1.4rem;border-radius:8px;transform:translateY(120px);opacity:0;transition:.4s;z-index:99}
+#toast.show{transform:none;opacity:1}
+.rv{opacity:0;transition:opacity .9s}.rv.on{opacity:1}
+
+@media(max-width:900px){
+ .links,.hire{display:none}.burger{display:block}
+ .hero-grid,.about,.feat,.contact{grid-template-columns:1fr}
+ .stage{margin:2rem auto 0;max-width:380px}
+ .skills{grid-template-columns:1fr 1fr}.edu{grid-template-columns:1fr}.pgrid{grid-template-columns:1fr}
+ section{padding:4.5rem 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.load>*,.stage,.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div id="toast">Message sent. I'll get back to you soon.</div>
+
+<nav><div class="wrap">
+  <a href="#hero" class="logo">M<i>.</i>S</a>
+  <ul class="links">
+    <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li><li><a href="#education">Education</a></li><li><a href="#certificates">Certificates</a></li><li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="hire" href="#contact">Hire Me</a>
+  <button class="burger" onclick="document.getElementById('mobileMenu').classList.toggle('open')" aria-label="Menu">☰</button>
+</div></nav>
+<div id="mobileMenu" onclick="this.classList.remove('open')">
+  <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero"><div class="wrap hero-grid">
+  <div class="load">
+    <p class="hello">Hello! I'm</p>
+    <h1 class="name">Maryada<br>Sharma</h1>
+    <svg class="wave" viewBox="0 0 300 14" fill="none" stroke="#d2b277" stroke-width="2" stroke-linecap="round"><path d="M2 8c12-9 24-9 36 0s24 9 36 0 24-9 36 0 24 9 36 0 24-9 36 0 24 9 36 0 24-9 36 0"/></svg>
     <p class="role"><b>Computer Science Engineering Student</b></p>
     <p class="tag">Building LLM applications, multi-agent systems, and full-stack web products.</p>
     <div class="cta"><a href="#projects" class="btn fill">View Projects</a><a href="Maryada_Sharma_Resume_AIML.pdf" target="_blank" class="btn">AI/ML Resume</a><a href="Maryada_Sharma_Resume_SE.pdf" target="_blank" class="btn">Software Resume</a></div>
     <div class="chips"><span>Python</span><span>Java</span><span>JavaScript</span><span>SQL</span><span>React</span><span>Node.js</span><span>FastAPI</span><span>PostgreSQL</span><span>PyTorch</span><span>RAG</span><span>AI Agents</span><span>MCP</span></div>
-
-
-=========== EDIT 2: ABOUT TO ACHIEVEMENTS ===========
-Replace everything from <!-- ABOUT --> up to (not including) <!-- CONTACT -->
+  </div>
+  <div class="stage">
+    <div class="orbit"></div><div class="orbit o2"></div>
+    <div class="photo"><img src="photograph.jpeg" alt="Maryada Sharma"/></div>
+    <a class="dot d1" href="https://www.linkedin.com/in/maryada-sharma-7545582ab/" target="_blank" aria-label="LinkedIn">in</a>
+    <a class="dot d2" href="https://github.com/MaryadaSharma06" target="_blank" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+    <a class="dot d3" href="mailto:maryadasharma06@gmail.com" aria-label="Email">✉</a>
+  </div>
+</div></section>
 
 <!-- ABOUT -->
 <section id="about"><div class="wrap rv">
@@ -48,7 +238,7 @@ Replace everything from <!-- ABOUT --> up to (not including) <!-- CONTACT -->
     <div>
       <p class="ptype">Adaptive AI study assistant</p>
       <h3 class="pname">StudyScribe</h3>
-      <p class="pdesc">A deployed full-stack study assistant that turns documents and audio into study material, with a BM25-based tutor that cites pages, quizzes, and mistake analysis. Tutor response time fell from up to 27 s to 1–2 s, and 76 automated tests back the app.</p>
+      <p class="pdesc">A deployed full-stack study assistant that turns documents and audio into study material, with a BM25-based tutor that cites pages, quizzes, and mistake analysis. Tutor response time fell from up to 27 s to 1–2 s, backed by 76 automated tests.</p>
       <div class="tags"><span>React.js</span><span>Node.js</span><span>Express.js</span><span>PostgreSQL</span><span>Groq API</span><span>Whisper</span><span>BM25</span></div>
       <div class="plinks"><a href="https://study-scribe-xi.vercel.app" target="_blank">Live Demo</a><a href="https://github.com/MaryadaSharma06/StudyScribe" target="_blank">GitHub</a></div>
     </div>
@@ -123,16 +313,83 @@ Replace everything from <!-- ABOUT --> up to (not including) <!-- CONTACT -->
 <section id="achievements"><div class="wrap rv">
   <h2>Achievements</h2><p class="sub">Recognition &amp; milestones</p>
   <ul class="ach">
-    <li><span class="ic">🏆</span><div><strong>Best Paper Presentation Award, ICATS-2026</strong>Awarded in October 2026 for Legal NLP research at the International Conference on AI, Trade and Sustainability.</div></li>
+    <li><span class="ic">🏆</span><div><strong>Best Paper Presentation Award, ICATS-2026</strong>Awarded in October 2026 for Legal NLP research.</div></li>
     <li><span class="ic">💻</span><div><strong><span id="leetcode-solved">215</span>+ LeetCode Problems</strong>Consistent Data Structures and Algorithms practice.</div></li>
     <li><span class="ic">📈</span><div><strong>LeetCode Contest Rating <span id="leetcode-rating">--</span></strong>Participated in <span id="leetcode-contests">--</span> coding contests.</div></li>
     <li><span class="ic">🔥</span><div><strong><span id="leetcode-submissions">--</span>+ Submissions</strong>Across algorithmic problem-solving.</div></li>
   </ul>
 </div></section>
 
+<!-- CONTACT -->
+<section id="contact"><div class="wrap rv">
+  <h2>Let's Build Something Together</h2><p class="sub">Get in touch</p>
+  <div class="contact">
+    <div>
+      <p>I'm always open to interesting projects, internship opportunities, and meaningful collaborations. Whether you have a role in mind or just want to connect — drop me a message.</p>
+      <div class="clinks">
+        <a href="mailto:maryadasharma06@gmail.com"><i>✉</i>maryadasharma06@gmail.com</a>
+        <a href="https://www.linkedin.com/in/maryada-sharma-7545582ab/" target="_blank"><i>in</i>LinkedIn</a>
+        <a href="https://github.com/MaryadaSharma06" target="_blank"><i>⌥</i>GitHub</a>
+      </div>
+    </div>
+    <form onsubmit="event.preventDefault();sendMessage()">
+      <label for="fname">Name</label><input id="fname" type="text" placeholder="Your name"/>
+      <label for="femail">Email</label><input id="femail" type="email" placeholder="you@email.com"/>
+      <label for="fmsg">Message</label><textarea id="fmsg" placeholder="Tell me about your project or opportunity..."></textarea>
+      <button class="btn fill" type="submit">Send Message</button>
+    </form>
+  </div>
+</div></section>
 
-=========== EDIT 3: SCRIPT (two lines) ===========
+<footer>Maryada Sharma © 2026 — Built with HTML, CSS, and JavaScript<br>Designed &amp; developed with ❤️ in India</footer>
 
-  const roles=['Computer Science Engineering Student','AI/ML Developer','Software Engineer in the making','UI/UX Designer'];
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+emailjs.init("saOMwhQQKtoT2pSBL");
 
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* role typewriter */
+(function(){
+  const roles=['Computer Science Engineering Student','AI/ML Developer','Software Developer','UI/UX Designer'];
+  const el=document.querySelector('.role b');let r=0,c=0,del=false;
+  function t(){const w=roles[r];c+=del?-1:1;el.textContent=w.slice(0,c);
+    if(!del&&c===w.length){del=true;return setTimeout(t,2000)}
+    if(del&&c===0){del=false;r=(r+1)%roles.length}
+    setTimeout(t,del?35:70)}
+  setTimeout(t,2600);
+})();
+
+/* contact form */
+function sendMessage(){
+  const name=fname.value.trim(),email=femail.value.trim(),message=fmsg.value.trim();
+  if(!name||!email||!message){alert("Please fill all fields");return}
+  emailjs.send("service_wnfuxsp","template_bg2ex8g",{title:"New Portfolio Message",name,email,message,time:new Date().toLocaleString()})
+  .then(()=>{const t=document.getElementById('toast');t.classList.add('show');fname.value=femail.value=fmsg.value='';setTimeout(()=>t.classList.remove('show'),3500)})
+  .catch(e=>{console.error("EmailJS Error:",e);alert("Failed to send message. Please try again.")});
+}
+
+/* LeetCode live stats (falls back to last known values) */
+async function loadLeetCodeStats(){
   const u="maryada_sharma20",fb={solved:215,rating:1490,contests:2,submissions:362},api="https://leetpulse-api.vercel.app/api/leetcode/";
+  const set=(id,v)=>document.getElementById(id).textContent=v;
+  try{
+    const get=async p=>{const r=await fetch(api+p,{cache:"no-store"});if(!r.ok)throw new Error(p);return r.json()};
+    const [s,c]=await Promise.all([get("solved/"+u),get("contest/"+u)]);
+    let sub=[];try{sub=await get("submission/"+u+"?limit=100")}catch(_){}
+    const n=Number(s.solvedProblem),rt=Number(c.contestRating);
+    set("leetcode-solved",Number.isFinite(n)?n:fb.solved);
+    set("leetcode-rating",Number.isFinite(rt)?Math.round(rt):fb.rating);
+    const cc=Array.isArray(c.contestHistory)?c.contestHistory.length:Array.isArray(c.contestAttend)?c.contestAttend.length:Number(c.contestAttend)||0;
+    set("leetcode-contests",cc||fb.contests);
+    const list=Array.isArray(sub)?sub:(sub.submissions||sub.data||[]);
+    set("leetcode-submissions",Math.max(list.length,fb.submissions));
+  }catch(e){console.error("LeetCode stats failed:",e);
+    set("leetcode-solved",fb.solved);set("leetcode-rating",fb.rating);set("leetcode-contests",fb.contests);set("leetcode-submissions",fb.submissions)}
+}
+loadLeetCodeStats();setInterval(loadLeetCodeStats,600000);
+</script>
+</body>
+</html>

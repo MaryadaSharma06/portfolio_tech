@@ -1,217 +1,27 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Maryada Sharma — Developer Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-<style>
-:root{--bg:#1b1e2b;--bg2:#222636;--line:rgba(236,232,223,.12);--text:#ece8df;--muted:#9097a8;--gold:#d2b277;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--sans);overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-::selection{background:var(--gold);color:#1b1e2b}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-ul{list-style:none}
-.wrap{max-width:1160px;margin:0 auto;padding:0 1.5rem}
-section{padding:6rem 0}
-h2{font:600 clamp(2.4rem,5vw,3.6rem)/1.05 var(--serif);letter-spacing:-.01em;margin-bottom:.6rem}
-.sub{color:var(--muted);margin-bottom:3rem;max-width:46ch}
-.btn{display:inline-block;padding:.8rem 1.8rem;border:1px solid var(--line);border-radius:100px;font-size:.88rem;font-weight:500;transition:.25s}
-.btn:hover{border-color:var(--gold);color:var(--gold)}
-.btn.fill{background:var(--text);color:var(--bg);border-color:var(--text)}
-.btn.fill:hover{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+=========== EDIT 1: HERO ===========
+Replace from <p class="role"> down to the end of <div class="chips">...</div>
 
-/* nav */
-nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(27,30,43,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
-.logo{font:700 1.7rem var(--serif);letter-spacing:.02em}
-.logo i{color:var(--gold)}
-.links{display:flex;gap:1.9rem;font-size:.85rem;color:var(--muted)}
-.links a:hover{color:var(--text)}
-.hire{border:1px solid var(--line);border-radius:100px;padding:.55rem 1.4rem;font-size:.85rem;transition:.25s}
-.hire:hover{border-color:var(--gold);color:var(--gold)}
-.burger{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer}
-#mobileMenu{display:none;position:fixed;inset:74px 0 auto;background:var(--bg2);padding:1rem 1.5rem 1.5rem;z-index:49;border-bottom:1px solid var(--line)}
-#mobileMenu.open{display:block}
-#mobileMenu a{display:block;padding:.7rem 0;border-bottom:1px solid var(--line)}
+    <p class="role"><b>Computer Science Engineering Student</b></p>
+    <p class="tag">Building LLM applications, multi-agent systems, and full-stack web products.</p>
+    <div class="cta"><a href="#projects" class="btn fill">View Projects</a><a href="Maryada_Sharma_Resume_AIML.pdf" target="_blank" class="btn">AI/ML Resume</a><a href="Maryada_Sharma_Resume_SE.pdf" target="_blank" class="btn">Software Resume</a></div>
+    <div class="chips"><span>Python</span><span>Java</span><span>JavaScript</span><span>SQL</span><span>React</span><span>Node.js</span><span>FastAPI</span><span>PostgreSQL</span><span>PyTorch</span><span>RAG</span><span>AI Agents</span><span>MCP</span></div>
 
-/* hero */
-#hero{min-height:100vh;display:flex;align-items:center;padding:8rem 0 4rem;position:relative}
-#hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 45%,rgba(210,178,119,.09),transparent 55%);pointer-events:none}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;position:relative}
-.hello{font:500 clamp(2rem,4vw,3rem)/1 var(--serif);color:var(--muted)}
-.name{font:600 clamp(3.4rem,8vw,6.6rem)/.95 var(--serif);letter-spacing:-.02em;margin:.4rem 0 .2rem}
-.wave{width:min(300px,60%);display:block;margin-bottom:1.6rem}
-.role{font-size:1.05rem;color:var(--muted);min-height:1.7em}
-.role b{color:var(--gold);font-weight:500}
-.role b::after{content:"";display:inline-block;width:2px;height:1em;background:var(--gold);margin-left:3px;vertical-align:-2px;animation:bl 1s steps(1) infinite}
-@keyframes bl{50%{opacity:0}}
-.tag{margin:1.2rem 0 2rem;max-width:44ch;color:#c9c6bd}
-.cta{display:flex;gap:.9rem;flex-wrap:wrap}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2.4rem}
-.chips span{font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:100px;padding:.25rem .8rem}
-.stage{position:relative;aspect-ratio:1;max-width:470px;margin-left:auto;width:100%}
-.orbit{position:absolute;inset:0;border:1px solid var(--line);border-radius:50%}
-.orbit.o2{inset:9%;border-style:dashed;opacity:.6}
-.photo{
-  position:absolute;
-  inset:14%;
-  border-radius:50%;
-  overflow:hidden;
-  background:var(--bg2);
-  border:1px solid var(--line);
-}
 
-.photo img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center top;
-  display:block;
-}
-.dot{position:absolute;width:46px;height:46px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:600;transition:.25s}
-.dot:hover{border-color:var(--gold);color:var(--gold)}
-.dot svg{width:18px;height:18px;fill:currentColor}
-.d1{top:14%;right:6%}.d2{top:46%;right:-23px}.d3{bottom:12%;right:12%}
-.load>*{opacity:0;transform:translateY(24px);animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
-.load>*:nth-child(2){animation-delay:.12s}.load>*:nth-child(3){animation-delay:.24s}.load>*:nth-child(4){animation-delay:.36s}.load>*:nth-child(5){animation-delay:.48s}.load>*:nth-child(6){animation-delay:.6s}.load>*:nth-child(7){animation-delay:.72s}
-@keyframes up{to{opacity:1;transform:none}}
-.stage{animation:fade 1.2s .3s both}@keyframes fade{from{opacity:0}}
-
-/* about */
-.about{display:grid;grid-template-columns:1.3fr 1fr;gap:4rem}
-.about p{color:#c9c6bd;margin-bottom:1.1rem;max-width:58ch}
-.stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-left:1px solid var(--line);align-self:start}
-.stats div{padding:1.6rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stats b{display:block;font:600 3rem/1 var(--serif);color:var(--gold)}
-.stats span{font-size:.82rem;color:var(--muted)}
-
-/* skills */
-.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
-.skills h3{font:600 1.5rem var(--serif);padding-bottom:.7rem;border-bottom:1px solid var(--gold);margin-bottom:1rem}
-.skills li{padding:.28rem 0;color:#c9c6bd;font-size:.92rem}
-
-/* projects */
-.feat{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem;align-items:center;padding-bottom:4rem;border-bottom:1px solid var(--line);margin-bottom:3rem}
-.pname{font:600 clamp(1.7rem,3vw,2.4rem)/1.1 var(--serif);margin-bottom:.4rem}
-.ptype{color:var(--gold);font-size:.85rem;margin-bottom:.9rem}
-.pdesc{color:#c9c6bd;font-size:.95rem;margin-bottom:1.1rem}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.3rem}
-.tags span{font-size:.74rem;color:var(--muted);border:1px solid var(--line);padding:.15rem .65rem;border-radius:4px}
-.tags.f span{color:var(--text);border-color:rgba(210,178,119,.4)}
-.plinks{display:flex;gap:1.4rem;font-size:.88rem;font-weight:500}
-.plinks a{border-bottom:1px solid var(--gold);padding-bottom:2px}
-.plinks a:hover{color:var(--gold)}
-.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg2);min-height:220px}
-.shot img{display:block;width:100%}
-.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.pc{padding:2.2rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .3s}
-.pc:hover{background:var(--bg2)}
-
-/* experience / education */
-.job{border-left:1px solid var(--gold);padding-left:2rem;max-width:760px}
-.job h3{font:600 1.8rem var(--serif)}
-.job .co{color:var(--gold)}
-.job .per{color:var(--muted);font-size:.85rem;margin-bottom:1rem}
-.job li{padding:.3rem 0 .3rem 1.1rem;position:relative;color:#c9c6bd;font-size:.95rem}
-.job li::before{content:"–";position:absolute;left:0;color:var(--gold)}
-.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
-.edu div{border-top:1px solid var(--gold);padding-top:1.2rem}
-.edu h3{font:600 1.35rem/1.2 var(--serif)}
-.edu p{color:var(--muted);font-size:.88rem}
-.edu b{display:block;font:600 2.4rem/1.3 var(--serif);color:var(--gold)}
-
-/* certs / achievements */
-.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem}
-.cert{border:1px solid var(--line);border-radius:10px;padding:1.2rem;background:var(--bg2)}
-.cert h3{font:600 1.25rem/1.25 var(--serif)}
-.cert p{font-size:.8rem;color:var(--muted)}
-.cert p.o{color:var(--gold);margin-top:.3rem}
-.cert img{width:100%;margin-top:1rem;border-radius:6px;display:block}
-.ach li{display:grid;grid-template-columns:3rem 1fr;gap:1rem;padding:1.4rem 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:.92rem}
-.ach li:first-child{border-top:1px solid var(--line)}
-.ach strong{display:block;color:var(--text);font:600 1.3rem var(--serif)}
-.ach .ic{font-size:1.4rem}
-
-/* contact */
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
-.contact p{color:#c9c6bd;margin-bottom:1.8rem;max-width:44ch}
-.clinks a{display:flex;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line);color:var(--muted);transition:.25s}
-.clinks a:hover{color:var(--gold);padding-left:.5rem}
-.clinks i{width:1.5rem;font-style:normal;color:var(--gold)}
-form label{display:block;font-size:.82rem;color:var(--muted);margin-top:1.2rem}
-form input,form textarea{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--text);font:inherit;padding:.6rem 0;outline:0;transition:border-color .25s}
-form input:focus,form textarea:focus{border-color:var(--gold)}
-form textarea{min-height:110px;resize:vertical}
-form button{margin-top:1.8rem;cursor:pointer;font-family:inherit}
-footer{border-top:1px solid var(--line);padding:2rem 0;text-align:center;color:var(--muted);font-size:.82rem}
-#toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--bg2);border:1px solid var(--gold);padding:.9rem 1.4rem;border-radius:8px;transform:translateY(120px);opacity:0;transition:.4s;z-index:99}
-#toast.show{transform:none;opacity:1}
-.rv{opacity:0;transition:opacity .9s}.rv.on{opacity:1}
-
-@media(max-width:900px){
- .links,.hire{display:none}.burger{display:block}
- .hero-grid,.about,.feat,.contact{grid-template-columns:1fr}
- .stage{margin:2rem auto 0;max-width:380px}
- .skills{grid-template-columns:1fr 1fr}.edu{grid-template-columns:1fr}.pgrid{grid-template-columns:1fr}
- section{padding:4.5rem 0}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.load>*,.stage,.rv{opacity:1;transform:none}}
-</style>
-</head>
-<body>
-
-<div id="toast">Message sent. I'll get back to you soon.</div>
-
-<nav><div class="wrap">
-  <a href="#hero" class="logo">M<i>.</i>S</a>
-  <ul class="links">
-    <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li>
-    <li><a href="#experience">Experience</a></li><li><a href="#education">Education</a></li><li><a href="#certificates">Certificates</a></li><li><a href="#contact">Contact</a></li>
-  </ul>
-  <a class="hire" href="#contact">Hire Me</a>
-  <button class="burger" onclick="document.getElementById('mobileMenu').classList.toggle('open')" aria-label="Menu">☰</button>
-</div></nav>
-<div id="mobileMenu" onclick="this.classList.remove('open')">
-  <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
-</div>
-
-<!-- HERO -->
-<section id="hero"><div class="wrap hero-grid">
-  <div class="load">
-    <p class="hello">Hello! I'm</p>
-    <h1 class="name">Maryada<br>Sharma</h1>
-    <svg class="wave" viewBox="0 0 300 14" fill="none" stroke="#d2b277" stroke-width="2" stroke-linecap="round"><path d="M2 8c12-9 24-9 36 0s24 9 36 0 24-9 36 0 24 9 36 0 24-9 36 0 24 9 36 0 24-9 36 0"/></svg>
-    <p class="role"><b>Computer Science Engineering Student</b> &amp; Aspiring Software Developer</p>
-    <p class="tag">Building AI-powered applications, web solutions, and user-centered digital experiences.</p>
-    <div class="cta"><a href="#projects" class="btn fill">View Projects</a><a href="Maryada_Sharma_resume.pdf" target="_blank" class="btn">Download Resume</a></div>
-    <div class="chips"><span>Python</span><span>Java</span><span>C++</span><span>React</span><span>Node.js</span><span>Firebase</span><span>Figma</span><span>MySQL</span><span>TensorFlow</span><span>Flask</span><span>AI/ML</span></div>
-  </div>
-  <div class="stage">
-    <div class="orbit"></div><div class="orbit o2"></div>
-  <div class="photo"><img src="photograph.jpeg" alt="Maryada Sharma"/></div>
-    <a class="dot d1" href="https://www.linkedin.com/in/maryada-sharma-7545582ab/" target="_blank" aria-label="LinkedIn">in</a>
-    <a class="dot d2" href="https://github.com/MaryadaSharma06" target="_blank" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
-    <a class="dot d3" href="mailto:maryadasharma06@gmail.com" aria-label="Email">✉</a>
-  </div>
-</div></section>
+=========== EDIT 2: ABOUT TO ACHIEVEMENTS ===========
+Replace everything from <!-- ABOUT --> up to (not including) <!-- CONTACT -->
 
 <!-- ABOUT -->
 <section id="about"><div class="wrap rv">
   <h2>About Me</h2><p class="sub">Who I am</p>
   <div class="about">
     <div>
-      <p>I am a B.Tech Computer Science Engineering student graduating in 2027 with a strong interest in software development, AI-powered applications, and user experience design.</p>
-      <p>I enjoy turning ideas into practical solutions through coding and design. My experience spans web development, Android applications, UI/UX design, and AI-assisted learning tools.</p>
-      <p>Currently, I am strengthening my Data Structures &amp; Algorithms skills while building real-world projects that solve meaningful problems.</p>
+      <p>I am a final-year B.Tech Computer Science and Engineering student at BML Munjal University, graduating in 2027, interested in AI/ML and software engineering.</p>
+      <p>I have built a deployed study assistant, a multi-agent cybersecurity investigation system, and a legal NLP framework whose research won a Best Paper Presentation Award at ICATS-2026.</p>
+      <p>I also bring UI/UX design experience and a foundation in data structures, OOP, and DBMS.</p>
     </div>
     <div class="stats">
-      <div><b>2027</b><span>Graduating Year</span></div><div><b>3+</b><span>Certifications</span></div>
-      <div><b>6+</b><span>Projects Built</span></div><div><b>15+</b><span>Technologies</span></div>
+      <div><b>2027</b><span>Graduating Year</span></div><div><b>4+</b><span>Certifications</span></div>
+      <div><b>8</b><span>Projects Built</span></div><div><b>215+</b><span>LeetCode Problems</span></div>
     </div>
   </div>
 </div></section>
@@ -220,10 +30,14 @@ footer{border-top:1px solid var(--line);padding:2rem 0;text-align:center;color:v
 <section id="skills"><div class="wrap rv">
   <h2>Skills &amp; Technologies</h2><p class="sub">What I work with</p>
   <div class="skills">
-    <div><h3>Languages</h3><ul><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Python</li><li>Java</li><li>C++</li></ul></div>
-    <div><h3>Frameworks &amp; Technologies</h3><ul><li>React.js</li><li>Node.js</li><li>Express.js</li><li>Firebase Auth</li><li>Android SDK</li><li>Google Maps API</li><li>TensorFlow</li><li>Flask</li><li>Machine Learning</li><li>Deep Learning</li></ul></div>
-    <div><h3>Databases &amp; Tools</h3><ul><li>MySQL</li><li>GitHub</li><li>VS Code</li><li>IntelliJ IDEA</li><li>Android Studio</li><li>Figma</li></ul></div>
-    <div><h3>Concepts</h3><ul><li>DSA</li><li>OOP</li><li>API Integration</li><li>DBMS</li><li>Network Security</li><li>HCI</li><li>Scientific Writing</li></ul></div>
+    <div><h3>Languages</h3><ul><li>Python</li><li>Java</li><li>C++</li><li>JavaScript</li><li>SQL</li><li>HTML5 and CSS3</li></ul></div>
+    <div><h3>ML and NLP</h3><ul><li>PyTorch</li><li>TensorFlow</li><li>Scikit-learn</li><li>Hugging Face Transformers</li><li>Legal-BERT</li><li>QLoRA and PEFT</li><li>Model Evaluation</li></ul></div>
+    <div><h3>Generative AI</h3><ul><li>RAG and Embeddings</li><li>BM25, FAISS, ChromaDB</li><li>Groq and Gemini APIs</li><li>Whisper</li><li>Prompt Engineering</li><li>Output Validation</li></ul></div>
+    <div><h3>AI Agents</h3><ul><li>Google ADK</li><li>CrewAI</li><li>MCP and A2A</li><li>Tool Calling</li><li>LangChain (learning)</li></ul></div>
+    <div><h3>Web and Mobile</h3><ul><li>React.js</li><li>Node.js and Express.js</li><li>FastAPI and REST APIs</li><li>Flask</li><li>Android SDK</li><li>Firebase Auth</li><li>Google Maps API</li></ul></div>
+    <div><h3>Databases</h3><ul><li>PostgreSQL</li><li>MySQL</li><li>SQLite</li><li>Supabase</li><li>Row-Level Security</li></ul></div>
+    <div><h3>Tools</h3><ul><li>Git and GitHub</li><li>Docker</li><li>Jest</li><li>Vercel and Render</li><li>Figma</li></ul></div>
+    <div><h3>Core CS</h3><ul><li>Data Structures and Algorithms</li><li>OOP</li><li>DBMS</li><li>Operating Systems</li><li>Computer Networks</li></ul></div>
   </div>
 </div></section>
 
@@ -232,34 +46,39 @@ footer{border-top:1px solid var(--line);padding:2rem 0;text-align:center;color:v
   <h2>Featured Projects</h2><p class="sub">What I've built</p>
   <div class="feat">
     <div>
-      <p class="ptype">Featured project</p>
+      <p class="ptype">Adaptive AI study assistant</p>
       <h3 class="pname">StudyScribe</h3>
-      <p class="pdesc">An AI-powered study assistant that transforms PDFs, PPTs, text files, and audio into structured learning resources — summaries, flashcards, quizzes, and more.</p>
-      <div class="tags f"><span>AI Summaries</span><span>Flashcards</span><span>Quiz Timer</span><span>Audio Output</span><span>Notes Generation</span></div>
-      <div class="tags"><span>React.js</span><span>Node.js</span><span>Express.js</span><span>Groq API</span><span>Whisper</span><span>gTTS</span></div>
-      <div class="plinks"><a href="https://study-scribe-xi.vercel.app" target="_blank">Live Demo ↗</a><a href="https://github.com/MaryadaSharma06/StudyScribe" target="_blank">GitHub</a></div>
+      <p class="pdesc">A deployed full-stack study assistant that turns documents and audio into study material, with a BM25-based tutor that cites pages, quizzes, and mistake analysis. Tutor response time fell from up to 27 s to 1–2 s, and 76 automated tests back the app.</p>
+      <div class="tags"><span>React.js</span><span>Node.js</span><span>Express.js</span><span>PostgreSQL</span><span>Groq API</span><span>Whisper</span><span>BM25</span></div>
+      <div class="plinks"><a href="https://study-scribe-xi.vercel.app" target="_blank">Live Demo</a><a href="https://github.com/MaryadaSharma06/StudyScribe" target="_blank">GitHub</a></div>
     </div>
     <div class="shot"><img src="StudyScribe.png" alt="StudyScribe Project"/></div>
   </div>
   <div class="pgrid">
-    <div class="pc"><h3 class="pname">Zephyr</h3><p class="ptype">Campus Navigation System</p>
-      <p class="pdesc">A web-based campus navigation platform helping students and visitors easily locate university facilities with interactive maps and routing.</p>
-      <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Google Maps API</span></div>
-      <div class="plinks"><a href="zephyr-demo%20(1).mp4" target="_blank">Demo ↗</a><a href="https://github.com/MaryadaSharma06/Zephyr-Campus-Navigation/tree/51a863258a0ce7f3fa89f324d84ea3c486e0e0a7" target="_blank">GitHub</a></div></div>
-    <div class="pc"><h3 class="pname">Plant Disease Detection AI</h3><p class="ptype">Deep Learning + Generative AI</p>
-      <p class="pdesc">AI-powered web application that detects plant leaf diseases across 38 classes using a Convolutional Neural Network (CNN). Features disease analysis cards, confidence scoring, top predictions, and an AI treatment assistant powered by Groq.</p>
-      <div class="tags"><span>Python</span><span>TensorFlow</span><span>CNN</span><span>Flask</span><span>Groq API</span><span>HTML/CSS</span></div>
-      <div class="plinks"><a href="https://plant-disease-detection-system-oytk.onrender.com" target="_blank">Live Demo ↗</a><a href="https://github.com/MaryadaSharma06/Plant-Disease-Detection-System" target="_blank">GitHub</a></div></div>
-    <div class="pc"><h3 class="pname">Intelligent Traffic Light Optimization</h3><p class="ptype">Computer Vision + Intelligent Traffic Control</p>
-      <p class="pdesc">AI-based traffic optimization system that detects and tracks vehicles, predicts traffic conditions, and dynamically adjusts signal timing to improve traffic flow.</p>
-      <div class="tags"><span>Python</span><span>YOLOv3</span><span>OpenCV</span><span>NumPy</span><span>Fuzzy Logic</span><span>Q-Learning</span><span>Pygame</span></div>
-      <div class="plinks"><a href="https://github.com/MaryadaSharma06/intelligent-traffic-light-optimization.git" target="_blank">GitHub</a></div></div>
-    <div class="pc"><h3 class="pname">BSE Stock Market Analytics Dashboard</h3><p class="ptype">Financial Analytics + Time Series</p>
-      <p class="pdesc">Stock market analytics project analyzing BSE-listed stocks using statistical analysis and time-series models to study returns, correlations, volatility, and market behavior.</p>
-      <div class="tags"><span>Python</span><span>Pandas</span><span>NumPy</span><span>yFinance</span><span>Statsmodels</span><span>ARIMA</span><span>GARCH</span><span>Matplotlib</span></div>
+    <div class="pc"><h3 class="pname">Legal NLP Framework</h3><p class="ptype">Human-rights court research</p>
+      <p class="pdesc">Precedent retrieval, outcome prediction, and citation-grounded explanations across ECtHR and IACtHR, including the first IACtHR dataset (596 Spanish judgments). An NLI-based citation check raised supported citations from 18% to 79%.</p>
+      <div class="tags"><span>PyTorch</span><span>Qwen2.5</span><span>QLoRA</span><span>Legal-BERT</span><span>FAISS</span><span>FastAPI</span></div></div>
+    <div class="pc"><h3 class="pname">CyberRecon</h3><p class="ptype">Multi-agent incident investigation</p>
+      <p class="pdesc">Six specialist agents correlate incident evidence and write investigation reports. Includes a read-only MCP server with 7 tools and RAG over 718 MITRE ATT&amp;CK techniques with citation validation.</p>
+      <div class="tags"><span>Google ADK</span><span>CrewAI</span><span>MCP</span><span>A2A</span><span>ChromaDB</span><span>FastAPI</span><span>React.js</span></div></div>
+    <div class="pc"><h3 class="pname">BSE Analytics Dashboard</h3><p class="ptype">Market intelligence, team of 4</p>
+      <p class="pdesc">Dashboard analysing 10+ BSE sectoral indices with daily data from 2000 to 2025. I built the market breadth and historical crash analysis modules and contributed testing and UI improvements.</p>
+      <div class="tags"><span>React.js</span><span>FastAPI</span><span>Python</span></div>
       <div class="plinks"><a href="https://github.com/MaryadaSharma06/BSE-DATA-ANALYTICS-DASHBOARD" target="_blank">GitHub</a></div></div>
-    <div class="pc"><h3 class="pname">Desktop DB System</h3><p class="ptype">Python + MySQL Application</p>
-      <p class="pdesc">A desktop application supporting complete CRUD operations and structured record management with a clean database-driven interface.</p>
+    <div class="pc"><h3 class="pname">Plant Disease Detection</h3><p class="ptype">Deep learning and generative AI</p>
+      <p class="pdesc">A CNN web app that detects leaf diseases across 38 classes, with confidence scores, top predictions, and a Groq-powered treatment assistant.</p>
+      <div class="tags"><span>TensorFlow</span><span>CNN</span><span>Flask</span><span>Groq API</span></div>
+      <div class="plinks"><a href="https://plant-disease-detection-system-oytk.onrender.com" target="_blank">Live Demo</a><a href="https://github.com/MaryadaSharma06/Plant-Disease-Detection-System" target="_blank">GitHub</a></div></div>
+    <div class="pc"><h3 class="pname">Traffic Light Optimization</h3><p class="ptype">Computer vision</p>
+      <p class="pdesc">Detects and tracks vehicles, predicts traffic conditions, and adjusts signal timing dynamically.</p>
+      <div class="tags"><span>YOLOv3</span><span>OpenCV</span><span>Fuzzy Logic</span><span>Q-Learning</span><span>Pygame</span></div>
+      <div class="plinks"><a href="https://github.com/MaryadaSharma06/intelligent-traffic-light-optimization.git" target="_blank">GitHub</a></div></div>
+    <div class="pc"><h3 class="pname">Zephyr</h3><p class="ptype">Campus navigation system</p>
+      <p class="pdesc">Helps students and visitors find university facilities with interactive maps and routing.</p>
+      <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Google Maps API</span></div>
+      <div class="plinks"><a href="zephyr-demo%20(1).mp4" target="_blank">Demo</a><a href="https://github.com/MaryadaSharma06/Zephyr-Campus-Navigation/tree/51a863258a0ce7f3fa89f324d84ea3c486e0e0a7" target="_blank">GitHub</a></div></div>
+    <div class="pc"><h3 class="pname">Desktop DB System</h3><p class="ptype">Python and MySQL application</p>
+      <p class="pdesc">A desktop application for CRUD operations and structured record management.</p>
       <div class="tags"><span>Python</span><span>MySQL</span></div>
       <div class="plinks"><a href="https://github.com/MaryadaSharma06" target="_blank">GitHub</a></div></div>
   </div>
@@ -269,8 +88,12 @@ footer{border-top:1px solid var(--line);padding:2rem 0;text-align:center;color:v
 <section id="experience"><div class="wrap rv">
   <h2>Experience</h2><p class="sub">Where I've worked</p>
   <div class="job">
-    <h3>UI/UX Designer Intern</h3><p class="co">RannLab Technologies</p><p class="per">June 2025 – July 2025</p>
-    <ul><li>Designed interfaces using Figma for production-level web products</li><li>Worked on the Super Admin Portal design system and component library</li><li>Improved layout consistency across multiple application screens</li><li>Contributed to overall user experience enhancements and design reviews</li></ul>
+    <h3>UI/UX Design Intern</h3><p class="co">RannLab Technologies</p><p class="per">June 2025 – July 2025</p>
+    <ul><li>Designed Figma interfaces and user flows for enterprise Super Admin Portal dashboards</li><li>Refined designs through iterative stakeholder reviews</li></ul>
+  </div>
+  <div class="job" style="margin-top:2.5rem">
+    <h3>Executive Committee, Operations</h3><p class="co">Strokes Club, BML Munjal University</p><p class="per">August 2024 – August 2025</p>
+    <ul><li>Coordinated 15+ campus events and workshops, managing logistics and student engagement</li></ul>
   </div>
 </div></section>
 
@@ -278,9 +101,9 @@ footer{border-top:1px solid var(--line);padding:2rem 0;text-align:center;color:v
 <section id="education"><div class="wrap rv">
   <h2>Education</h2><p class="sub">My academic journey</p>
   <div class="edu">
-    <div><h3>B.Tech Computer Science Engineering</h3><p>BML Munjal University, Gurugram</p><b>2023 – 2027</b><p>Computer Science Engineering</p></div>
-    <div><h3>Class XII — Science Stream</h3><p>CBSE Board</p><b>81.2%</b><p>Percentage · Completed</p></div>
-    <div><h3>Class X</h3><p>CBSE Board</p><b>94.16%</b><p>Percentage · Completed</p></div>
+    <div><h3>B.Tech Computer Science and Engineering</h3><p>BML Munjal University, 2023 – 2027 (expected)</p><b>7.35</b><p>CGPA out of 10</p></div>
+    <div><h3>Class XII, Science</h3><p>CBSE Board</p><b>81.2%</b><p>Completed</p></div>
+    <div><h3>Class X</h3><p>CBSE Board</p><b>94.16%</b><p>Completed</p></div>
   </div>
 </div></section>
 
@@ -291,6 +114,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0;text-align:center;color:v
     <div class="cert"><h3>Introduction to Generative AI Studio</h3><p>Simplilearn</p><p class="o">Issued Aug 2026</p><img src="GEN_AI_STUDIO%20(2).jpg" alt="Generative AI Studio Certificate"></div>
     <div class="cert"><h3>Gen AI: Beyond the Chatbot</h3><p>Google Cloud</p><p class="o">Issued Jul 2026</p><img src="GENAI_beyond_the_chatbot%20(2).jpg" alt="Google Cloud Certificate"></div>
     <div class="cert"><h3>IoT Security: Interface and Data Security</h3><p>CertNexus</p><p class="o">Issued Mar 2026</p><img src="IOT_SECURITY%20(1).jpg" alt="IoT Security Certificate"></div>
+    <div class="cert"><h3>Python, SQL and MongoDB</h3><p>E-Gain</p><p class="o">2024</p></div>
     <div class="cert"><h3>Adobe University Hackathon 2026</h3><p>Adobe × Unstop</p><p class="o">Issued Aug 2026</p><img src="Screenshot%202026-09-22%20021350.png" alt="Adobe University Hackathon Certificate"></div>
   </div>
 </div></section>
@@ -299,84 +123,16 @@ footer{border-top:1px solid var(--line);padding:2rem 0;text-align:center;color:v
 <section id="achievements"><div class="wrap rv">
   <h2>Achievements</h2><p class="sub">Recognition &amp; milestones</p>
   <ul class="ach">
-    <li><span class="ic">💻</span><div><strong><span id="leetcode-solved">--</span>+ LeetCode Problems</strong>Strengthening problem-solving and Data Structures &amp; Algorithms skills through consistent coding practice.</div></li>
-    <li><span class="ic">🏆</span><div><strong>LeetCode Contest — Rating <span id="leetcode-rating">--</span></strong>Participated in <span id="leetcode-contests">--</span> coding contests.</div></li>
-    <li><span class="ic">🔥</span><div><strong><span id="leetcode-submissions">--</span>+ Submissions</strong>Consistent coding practice across algorithmic problem-solving.</div></li>
-    <li><span class="ic">🎓</span><div><strong>Generative AI Certifications</strong>Completed Generative AI programs from Google Cloud and Simplilearn.</div></li>
-    <li><span class="ic">🎨</span><div><strong>Executive Committee Member — Strokes Art Club</strong>Contributed to creative events, operations, coordination, and campus initiatives.</div></li>
+    <li><span class="ic">🏆</span><div><strong>Best Paper Presentation Award, ICATS-2026</strong>Awarded in October 2026 for Legal NLP research at the International Conference on AI, Trade and Sustainability.</div></li>
+    <li><span class="ic">💻</span><div><strong><span id="leetcode-solved">215</span>+ LeetCode Problems</strong>Consistent Data Structures and Algorithms practice.</div></li>
+    <li><span class="ic">📈</span><div><strong>LeetCode Contest Rating <span id="leetcode-rating">--</span></strong>Participated in <span id="leetcode-contests">--</span> coding contests.</div></li>
+    <li><span class="ic">🔥</span><div><strong><span id="leetcode-submissions">--</span>+ Submissions</strong>Across algorithmic problem-solving.</div></li>
   </ul>
 </div></section>
 
-<!-- CONTACT -->
-<section id="contact"><div class="wrap rv">
-  <h2>Let's Build Something Together</h2><p class="sub">Get in touch</p>
-  <div class="contact">
-    <div>
-      <p>I'm always open to interesting projects, internship opportunities, and meaningful collaborations. Whether you have a role in mind or just want to connect — drop me a message.</p>
-      <div class="clinks">
-        <a href="mailto:maryadasharma06@gmail.com"><i>✉</i>maryadasharma06@gmail.com</a>
-        <a href="https://www.linkedin.com/in/maryada-sharma-7545582ab/" target="_blank"><i>in</i>LinkedIn</a>
-        <a href="https://github.com/MaryadaSharma06" target="_blank"><i>⌥</i>GitHub</a>
-      </div>
-    </div>
-    <form onsubmit="event.preventDefault();sendMessage()">
-      <label for="fname">Name</label><input id="fname" type="text" placeholder="Your name"/>
-      <label for="femail">Email</label><input id="femail" type="email" placeholder="you@email.com"/>
-      <label for="fmsg">Message</label><textarea id="fmsg" placeholder="Tell me about your project or opportunity..."></textarea>
-      <button class="btn fill" type="submit">Send Message</button>
-    </form>
-  </div>
-</div></section>
 
-<footer>Maryada Sharma © 2026 — Built with HTML, CSS, and JavaScript<br>Designed &amp; developed with ❤️ in India</footer>
+=========== EDIT 3: SCRIPT (two lines) ===========
 
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script>
-emailjs.init("saOMwhQQKtoT2pSBL");
+  const roles=['Computer Science Engineering Student','AI/ML Developer','Software Engineer in the making','UI/UX Designer'];
 
-/* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.08});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-
-/* role typewriter */
-(function(){
-  const roles=['Computer Science Engineering Student','Aspiring Software Developer','UI/UX Designer','AI Enthusiast'];
-  const el=document.querySelector('.role b');let r=0,c=0,del=false;
-  function t(){const w=roles[r];c+=del?-1:1;el.textContent=w.slice(0,c);
-    if(!del&&c===w.length){del=true;return setTimeout(t,2000)}
-    if(del&&c===0){del=false;r=(r+1)%roles.length}
-    setTimeout(t,del?35:70)}
-  setTimeout(t,2600);
-})();
-
-/* contact form */
-function sendMessage(){
-  const name=fname.value.trim(),email=femail.value.trim(),message=fmsg.value.trim();
-  if(!name||!email||!message){alert("Please fill all fields");return}
-  emailjs.send("service_wnfuxsp","template_bg2ex8g",{title:"New Portfolio Message",name,email,message,time:new Date().toLocaleString()})
-  .then(()=>{const t=document.getElementById('toast');t.classList.add('show');fname.value=femail.value=fmsg.value='';setTimeout(()=>t.classList.remove('show'),3500)})
-  .catch(e=>{console.error("EmailJS Error:",e);alert("Failed to send message. Please try again.")});
-}
-
-/* LeetCode live stats (falls back to last known values) */
-async function loadLeetCodeStats(){
-  const u="maryada_sharma20",fb={solved:205,rating:1490,contests:2,submissions:362},api="https://leetpulse-api.vercel.app/api/leetcode/";
-  const set=(id,v)=>document.getElementById(id).textContent=v;
-  try{
-    const get=async p=>{const r=await fetch(api+p,{cache:"no-store"});if(!r.ok)throw new Error(p);return r.json()};
-    const [s,c]=await Promise.all([get("solved/"+u),get("contest/"+u)]);
-    let sub=[];try{sub=await get("submission/"+u+"?limit=100")}catch(_){}
-    const n=Number(s.solvedProblem),rt=Number(c.contestRating);
-    set("leetcode-solved",Number.isFinite(n)?n:fb.solved);
-    set("leetcode-rating",Number.isFinite(rt)?Math.round(rt):fb.rating);
-    const cc=Array.isArray(c.contestHistory)?c.contestHistory.length:Array.isArray(c.contestAttend)?c.contestAttend.length:Number(c.contestAttend)||0;
-    set("leetcode-contests",cc||fb.contests);
-    const list=Array.isArray(sub)?sub:(sub.submissions||sub.data||[]);
-    set("leetcode-submissions",Math.max(list.length,fb.submissions));
-  }catch(e){console.error("LeetCode stats failed:",e);
-    set("leetcode-solved",fb.solved);set("leetcode-rating",fb.rating);set("leetcode-contests",fb.contests);set("leetcode-submissions",fb.submissions)}
-}
-loadLeetCodeStats();setInterval(loadLeetCodeStats,600000);
-</script>
-</body>
-</html>
+  const u="maryada_sharma20",fb={solved:215,rating:1490,contests:2,submissions:362},api="https://leetpulse-api.vercel.app/api/leetcode/";
